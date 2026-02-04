@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Unified Payment Interface</title>
+    <style>
+        :root {
+            --accent-color: #d9480f;
+            --dark-ink: #2b2b2b;
+            --paper-bg: #fdfbf7;      
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --success-color: #2e7d32;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: var(--dark-ink);
+            line-height: 1.8;
+            background-color: var(--paper-bg);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            font-weight: 700;
+            margin-top: 0;
+        }
+
+        .hero {
+            padding: 6rem 10%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .tagline {
+            display: inline-block;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-family: 'Helvetica Neue', sans-serif;
+            color: #555;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .quote-box {
+            background-color: #f4f4f4;
+            padding: 1.5rem;
+            border-left: 4px solid var(--dark-ink);
+            font-style: italic;
+            font-family: 'Georgia', serif;
+            color: #444;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 500px;
+            border: 4px solid var(--dark-ink);
+            border-radius: 30px;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .phone-mockup:active {
+            transform: translate(2px, 2px);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+        }
+
+        .phone-mockup::after {
+            content: 'Tap to Pay';
+            position: absolute;
+            bottom: -40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        .screen-content { 
+            text-align: center; 
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+
+        .state-scan .qr-icon { font-size: 5rem; color: var(--dark-ink); margin-bottom: 10px; }
+        .state-scan p { font-size: 1.1rem; color: #666; }
+        
+        .state-success { display: none; }
+        .checkmark { font-size: 4rem; color: var(--success-color); margin-bottom: 10px; }
+        .success-text { color: var(--success-color); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
+        .btn-fake { 
+            background: var(--dark-ink); 
+            color: #fff; 
+            padding: 10px 25px; 
+            border-radius: 50px; 
+            margin-top: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark-ink);
+            margin: 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 2px solid var(--dark-ink);
+            border-bottom: 2px solid var(--dark-ink);
+            margin: 4rem 0;
+            background-color: #fff;
+        }
+        .stat-number {
+            font-size: 5rem;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            color: var(--accent-color);
+            line-height: 1;
+            margin: 10px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media(min-width: 768px) {
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        ul { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+        
+        .review-section {
+            background-color: var(--dark-ink);
+            color: #fff;
+            padding: 3rem;
+            border-radius: 8px;
+        }
+        .review-section h3 { color: #fff; border-bottom: 1px solid #555; padding-bottom: 10px; }
+        .stars { color: var(--accent-color); font-size: 1.5rem; display: block; margin-top: 15px; }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; padding: 3rem 5%; text-align: left; }
+            .hero-content { width: 100%; }
+            .phone-mockup { display: none; }
+            h1 { font-size: 2.5rem; }
+            .stat-number { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="tagline">A Digital Payments Revolution</div>
+            <h1>The Unified Payment Interface</h1>
+            <h2>A revolutionary system that enables you to directly transfer money for free using an app on your smartphone and a QR code.</h2>
+            
+            <div class="quote-box">
+                <p>"Imagine being able to use your smartphone to simply scan a QR code to pay for things. No more digging for bills or worrying about having the correct amount."</p>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="phone-mockup" id="phone" onclick="simulatePayment()">
+                
+                <div class="screen-content state-scan" id="screen-scan">
+                    <div class="qr-icon">▣</div>
+                    <p style="font-family: 'Georgia', serif; font-weight: bold;">Scan to Pay</p>
+                    <p style="font-size: 0.8rem; margin-top:0;">Tap here to scan</p>
+                    <div class="btn-fake">SCAN QR</div>
+                </div>
+
+                <div class="screen-content state-success" id="screen-success">
+                    <div class="checkmark">✓</div>
+                    <p style="font-family: 'Georgia', serif; font-size: 1.2rem;">Paid: Vendor</p>
+                    <h3 style="color: var(--dark-ink); margin-bottom: 5px;">₹ 500.00</h3>
+                    <p class="success-text">Zero-Fees</p>
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 20px;">Tap to reset</p>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <article class="card">
+            <div class="section-header">
+                <h3 class="section-title">The Foundation</h3>
+            </div>
+            <p>The Unified Payment Interface, or UPI for short, was launched in April 2016 in India by the National Payments Corporation of India (NPCI). Before this, cash was the primary method of payment, mainly due to a large portion of the population not having access to bank accounts.</p>
+            
+            <div class="grid" style="margin-top: 30px;">
+                <div>
+                    <h4>Aadhaar Integration</h4>
+                    <p>The system uses the Aadhaar biometric identification system, allowing over a billion people to easily verify themselves and open a bank account.</p>
+                </div>
+                <div>
+                    <h4>Open Architecture</h4>
+                    <p>Unlike China’s closed Alipay system, UPI is built to be public and open, allowing for competition between services such as Google Pay and PhonePe rather than creating a monopoly.</p>
+                </div>
+            </div>
+        </article>
+
+        <div class="stat-box">
+            <p style="text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;">2022 Network Processing Volume</p>
+            <div class="stat-number">$1 Trillion</div>
+            <p>Equivalent to almost one third of India’s entire GDP.</p>
+        </div>
+
+        <article class="card">
+            <div class="section-header">
+                <h3 class="section-title">Reasons for Growth</h3>
+            </div>
+            <div class="grid">
+                <div>
+                    <h4>1. Demonetization</h4>
+                    <p>A major cause of this system’s sudden surge in popularity was the discontinuation of high denomination banknotes.</p>
+                </div>
+                <div>
+                    <h4>2. The Pandemic</h4>
+                    <p>Another cause being the Covid–19 pandemic causing many people to lose trust in and move away from physical cash.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="section-header">
+                <h3 class="section-title">Digital Public Infrastructure</h3>
+            </div>
+            <p>UPI has fundamentally changed the Indian economy. Prioritizing inclusion, this system enables street vendors to accept digital payments without the need for expensive equipment.</p>
+            
+            <div class="grid" style="margin-top: 20px;">
+                <div>
+                    <h4>Benefits</h4>
+                    <ul>
+                        <li><strong>Zero-fees:</strong> Further facilitating this payment revolution and rapid growth.</li>
+                        <li><strong>Real-time Data:</strong> The data can help businesses visualize their growth and statistics.</li>
+                        <li><strong>Financial History:</strong> Allows insurance/banks to reach people who previously didn’t have a financial history.</li>
+                        <li><strong>Anti-Corruption:</strong> Significantly reduced local corruption, sparking interest from other countries.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Challenges</h4>
+                    <ul>
+                        <li><strong>Funding Issues:</strong> A downside of zero-fees is that banks struggle to fund fraud protection and customer protection services due to a lack of funding.</li>
+                        <li><strong>Security:</strong> Leading to increased susceptibility of getting scammed.</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <div class="review-section">
+            <h3>Personal Connection</h3>
+            <p style="font-size: 1.1rem; opacity: 0.9;">"While in India, I’ve often found myself craving a quick snack, only to find I have no cash on me. Since the launch of UPI, that problem has been long gone."</p>
+            <p style="opacity: 0.8; font-size: 0.9rem;">I can also track in the UPI app how much money I’ve spent and in which categories to help manage finances, something very difficult and nearly impossible to do with cash.</p>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #555;">
+                <strong>Review:</strong>
+                <p>The Unified Payment Interface is a groundbreaking innovation that completely revolutionized payment in India and across the globe.</p>
+                <span class="stars">★★★★⯪</span>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let isPaid = false;
+
+        function simulatePayment() {
+            const scanScreen = document.getElementById('screen-scan');
+            const successScreen = document.getElementById('screen-success');
+
+            if (!isPaid) {
+                scanScreen.style.opacity = '0';
+                
+                setTimeout(() => {
+                    scanScreen.style.display = 'none';
+                    successScreen.style.display = 'flex';
+                    void successScreen.offsetWidth; 
+                    successScreen.style.opacity = '1';
+                }, 300);
+
+                isPaid = true;
+            } else {
+                successScreen.style.opacity = '0';
+
+                setTimeout(() => {
+                    successScreen.style.display = 'none';
+                    scanScreen.style.display = 'flex';
+                    void scanScreen.offsetWidth;
+                    scanScreen.style.opacity = '1';
+                }, 300);
+
+                isPaid = false;
+            }
+        }
+    </script>
+
+</body>
+</html>
